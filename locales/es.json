@@ -1,0 +1,95 @@
+{
+  "app": {
+    "name": "Floristería",
+    "tagline": "Flores frescas entregadas a tu puerta"
+  },
+  "common": {
+    "yes": "Sí",
+    "no": "No",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "close": "Cerrar",
+    "loading": "Cargando...",
+    "error": "Error",
+    "success": "Éxito"
+  },
+  "auth": {
+    "login": "Iniciar Sesión",
+    "signup": "Registrarse",
+    "logout": "Cerrar Sesión",
+    "email": "Correo Electrónico",
+    "password": "Contraseña",
+    "name": "Nombre Completo",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "noAccount": "¿No tienes una cuenta?",
+    "hasAccount": "¿Ya tienes una cuenta?",
+    "loginSuccess": "¡Bienvenido de nuevo!",
+    "loginError": "Error al iniciar sesión. Inténtalo de nuevo.",
+    "biometricLogin": "Iniciar con {{type}}",
+    "enableBiometric": "Activar {{type}}",
+    "biometricPrompt": "Autentícate para continuar"
+  },
+  "home": {
+    "welcome": "Bienvenido",
+    "featured": "Ramos Destacados",
+    "seeAll": "Ver Todos",
+    "newArrivals": "Nuevos Productos",
+    "popular": "Popular",
+    "onSale": "En Oferta"
+  },
+  "products": {
+    "addToCart": "Agregar al Carrito",
+    "buyNow": "Comprar Ahora",
+    "inStock": "En Stock",
+    "outOfStock": "Agotado",
+    "price": "Precio",
+    "description": "Descripción",
+    "reviews": "Reseñas",
+    "rating": "Calificación"
+  },
+  "cart": {
+    "title": "Carrito de Compras",
+    "empty": "Tu carrito está vacío",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "checkout": "Pagar",
+    "remove": "Eliminar",
+    "quantity": "Cantidad",
+    "itemAdded": "Artículo agregado al carrito",
+    "itemRemoved": "Artículo eliminado del carrito"
+  },
+  "settings": {
+    "title": "Configuración",
+    "language": "Idioma",
+    "notifications": "Notificaciones",
+    "biometrics": "Autenticación Biométrica",
+    "theme": "Tema",
+    "account": "Cuenta",
+    "privacy": "Privacidad",
+    "about": "Acerca de",
+    "version": "Versión"
+  },
+  "notifications": {
+    "orderPlaced": "¡Pedido Realizado!",
+    "orderShipped": "¡Pedido Enviado!",
+    "orderDelivered": "¡Pedido Entregado!",
+    "cartReminder": "Artículos en tu Carrito",
+    "promotion": "¡Oferta Especial!"
+  },
+  "map": {
+    "storeLocations": "Ubicaciones de Tiendas",
+    "deliveryTracking": "Seguimiento de Entrega",
+    "selectAddress": "Seleccionar Dirección",
+    "myLocation": "Mi Ubicación",
+    "directions": "Obtener Direcciones"
+  },
+  "camera": {
+    "scanQR": "Escanear Código QR",
+    "scanProduct": "Escanear Producto",
+    "permission": "Se requiere permiso de cámara",
+    "grantPermission": "Otorgar Permiso"
+  }
+}

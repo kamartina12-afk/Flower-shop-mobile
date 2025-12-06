@@ -1,98 +1,183 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
+import {
+    Badge,
+    PrimaryButton,
+    ProductCard,
+    SecondaryButton,
+    SectionHeader
+} from '@/components/flower-shop-components';
+import { StoreMap } from '@/components/store-map';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { useTheme } from '@/hooks/use-theme';
+import { localizationService, t } from '@/services/localization.service';
+import { notificationService } from '@/services/notification.service';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { addToCart } from '@/store/slices/cartSlice';
+import { fetchFeaturedProducts } from '@/store/slices/productsSlice';
+import { setLanguage } from '@/store/slices/userSlice';
+import { createHomeStyles } from '@/styles/home.styles';
+import { Image } from 'expo-image';
+import { router } from 'expo-router';
+import { useEffect } from 'react';
+import { ActivityIndicator, Alert, ScrollView, TouchableOpacity, View } from 'react-native';
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const theme = useTheme();
+  const styles = createHomeStyles(theme);
+  const dispatch = useAppDispatch();
+  const cart = useAppSelector((state) => state.cart);
+  const user = useAppSelector((state) => state.user);
+  const products = useAppSelector((state) => state.products);
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
+  useEffect(() => {
+    dispatch(fetchFeaturedProducts());
+  }, [dispatch]);
+
+  const handleAddToCart = (product: { id: string; name: string; price: number; image?: string }) => {
+    dispatch(addToCart(product));
+    const existingItem = cart.items.find(item => item.id === product.id);
+    const newItemCount = existingItem ? cart.itemCount + 1 : cart.itemCount + 1;
+    Alert.alert('Added to Cart', `${product.name} added to cart!\n\nTotal items: ${newItemCount}\nTotal: $${(cart.total + product.price).toFixed(2)}`);
+  };
+
+  const handleNotification = async () => {
+    const granted = await notificationService.requestPermissions();
+    if (granted) {
+      await notificationService.notifyOrderPlaced('ORD-' + Date.now());
+      Alert.alert('✅ Notification sent!', 'Check your notifications');
+    }
+  };
+
+  const toggleLanguage = () => {
+    const newLang = user.preferences.language === 'en' ? 'es' : 'en';
+    localizationService.setLocale(newLang);
+    dispatch(setLanguage(newLang));
+    Alert.alert('Language Changed', `Now using ${newLang.toUpperCase()}\n\n${t('app.welcome')}`);
+  };
+
+  return (
+    <ScrollView style={styles.container}>
+      <View style={styles.header}>
+        <View style={styles.headerContent}>
+          <View style={styles.headerLeft}>
+            <ThemedText style={styles.headerText}>🌸 Flower Shop</ThemedText>
+            <ThemedText style={styles.headerSubtext}>
+              Fresh blooms delivered to your door
+            </ThemedText>
+          </View>
+          
+          <TouchableOpacity
+            style={styles.userIconButton}
+            onPress={() => router.push('/user')}
+          >
+            <Image
+              source={require('@/assets/images/User.svg')}
+              style={{ width: 28, height: 28 }}
+              contentFit="contain"
+              tintColor="#FFFFFF"
+            />
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      <ThemedView style={styles.content}>
+        <View style={styles.section}>
+          <SectionHeader 
+            title="Welcome to Your Shop" 
+            action="Customize"
+            onActionPress={() => alert('Customize pressed!')}
+          />
+          
+          <ThemedView style={styles.infoCard}>
+            <ThemedText style={styles.infoText}>
+              Your Flower Shop now has a beautiful, consistent design system! 
+              Check out THEME_GUIDE.md for complete documentation on using colors, 
+              spacing, typography, and pre-built components.
+            </ThemedText>
+          </ThemedView>
+        </View>
+
+        <View style={styles.section}>
+          <SectionHeader title="Quick Actions" />
+          
+          {cart.items.length > 0 && (
+            <ThemedView style={styles.infoCard}>
+              <ThemedText style={styles.infoText}>
+                🛍️ Cart: {cart.itemCount} items | Total: ${cart.total.toFixed(2)}
+              </ThemedText>
+            </ThemedView>
+          )}
+          
+          <View style={styles.buttonContainer}>
+            <SecondaryButton onPress={handleNotification}>
+              🔔 Test Notification
+            </SecondaryButton>
+            <SecondaryButton onPress={toggleLanguage}>
+              🌍 Language: {user.preferences.language.toUpperCase()}
+            </SecondaryButton>
+          </View>
+        </View>
+
+        <View style={styles.section}>
+          <SectionHeader title="Action Buttons" />
+          <View style={styles.buttonContainer}>
+            <PrimaryButton size="large" onPress={() => alert('Shop Now!')}>
+              🛍️ Shop Now
+            </PrimaryButton>
+            <SecondaryButton onPress={() => alert('View Collection')}>
+              Browse Collection
+            </SecondaryButton>
+            <PrimaryButton size="small" onPress={() => alert('Small button')}>
+              Small Button
+            </PrimaryButton>
+          </View>
+        </View>
+
+        <View style={styles.section}>
+          <SectionHeader title="Status Badges" />
+          <View style={styles.badgeContainer}>
+            <Badge label="New Arrival" variant="primary" />
+            <Badge label="In Stock" variant="success" />
+            <Badge label="Limited" variant="warning" />
+            <Badge label="Sale" variant="error" />
+          </View>
+        </View>
+
+        <View style={styles.section}>
+          <SectionHeader 
+            title="Featured Bouquets" 
+            action="See All"
+            onActionPress={() => alert('See all products')}
+          />
+          
+          {products.loading ? (
+            <ActivityIndicator size="large" color={theme.colors.primary} style={{ marginVertical: 20 }} />
+          ) : products.error ? (
+            <ThemedText style={{ textAlign: 'center', color: 'red' }}>{products.error}</ThemedText>
+          ) : (
+            <View style={styles.grid}>
+              {products.filteredItems.slice(0, 3).map((product) => (
+                <ProductCard
+                  key={product.id}
+                  title={`${product.image} ${product.name}`}
+                  price={`$${product.price.toFixed(2)}`}
+                  discount={product.originalPrice ? `$${product.originalPrice.toFixed(2)}` : undefined}
+                  onPress={() => handleAddToCart({ 
+                    id: product.id, 
+                    name: product.name, 
+                    price: product.price, 
+                    image: product.image 
+                  })}
+                />
+              ))}
+            </View>
+          )}
+        </View>
+
+        <View style={styles.section}>
+          <StoreMap />
+        </View>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});

@@ -1,0 +1,95 @@
+{
+  "app": {
+    "name": "Flower Shop",
+    "tagline": "Fresh blooms delivered to your door"
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success"
+  },
+  "auth": {
+    "login": "Sign In",
+    "signup": "Sign Up",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "name": "Full Name",
+    "forgotPassword": "Forgot Password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "loginSuccess": "Welcome back!",
+    "loginError": "Login failed. Please try again.",
+    "biometricLogin": "Login with {{type}}",
+    "enableBiometric": "Enable {{type}}",
+    "biometricPrompt": "Authenticate to continue"
+  },
+  "home": {
+    "welcome": "Welcome",
+    "featured": "Featured Bouquets",
+    "seeAll": "See All",
+    "newArrivals": "New Arrivals",
+    "popular": "Popular",
+    "onSale": "On Sale"
+  },
+  "products": {
+    "addToCart": "Add to Cart",
+    "buyNow": "Buy Now",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "price": "Price",
+    "description": "Description",
+    "reviews": "Reviews",
+    "rating": "Rating"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "itemAdded": "Item added to cart",
+    "itemRemoved": "Item removed from cart"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "notifications": "Notifications",
+    "biometrics": "Biometric Authentication",
+    "theme": "Theme",
+    "account": "Account",
+    "privacy": "Privacy",
+    "about": "About",
+    "version": "Version"
+  },
+  "notifications": {
+    "orderPlaced": "Order Placed!",
+    "orderShipped": "Order Shipped!",
+    "orderDelivered": "Order Delivered!",
+    "cartReminder": "Items in Your Cart",
+    "promotion": "Special Offer!"
+  },
+  "map": {
+    "storeLocations": "Store Locations",
+    "deliveryTracking": "Delivery Tracking",
+    "selectAddress": "Select Address",
+    "myLocation": "My Location",
+    "directions": "Get Directions"
+  },
+  "camera": {
+    "scanQR": "Scan QR Code",
+    "scanProduct": "Scan Product",
+    "permission": "Camera permission required",
+    "grantPermission": "Grant Permission"
+  }
+}
